@@ -7,6 +7,7 @@ import { TransitionProvider } from "./components/PageTransition";
 import ButtonFlair from "./components/ButtonFlair";
 import SiteCursor from "./components/SiteCursor";
 import GridLines from "./components/GridLines";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,6 +47,7 @@ export default function RootLayout({
         </TransitionProvider>
         <GridLines />
         <SiteCursor />
+        <Analytics />
       </body>
     </html>
   );
