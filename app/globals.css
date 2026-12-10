@@ -32,11 +32,13 @@ html.hide-scrollbar::-webkit-scrollbar {
 
 [data-admin] section[id] { scroll-margin-top: 5.5rem; }
 
-/* Site cursor: on mouse/trackpad devices the system pointer is hidden
-   everywhere (including over grab/pointer/text cursors) and SiteCursor's
-   dot stands in. Touch screens keep the default and never show the dot. */
+/* Site cursor: on mouse/trackpad devices the system pointer is hidden over
+   the site's own markup (including over grab/pointer/text cursors) and
+   SiteCursor's dot stands in. Elements injected from outside it (Vercel
+   toolbar, dev overlay, browser-extension widgets) keep the system pointer.
+   Touch screens keep the default and never show the dot. */
 @media (hover: hover) and (pointer: fine) {
-  *, *::before, *::after {
+  [data-site-cursor] *, [data-site-cursor] *::before, [data-site-cursor] *::after {
     cursor: none !important;
   }
 }
