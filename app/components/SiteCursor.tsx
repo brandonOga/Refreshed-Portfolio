@@ -6,7 +6,8 @@ import { FaHandPointer } from 'react-icons/fa';
 
 // The site cursor: a primary-colour dot that replaces the system pointer on
 // devices with a mouse or trackpad (globals.css hides the native cursor
-// there). Over anything clickable it turns into the usual link hand, also in
+// inside `[data-site-cursor]`, the wrapper around the site in layout.tsx;
+// anything injected outside it keeps the system pointer and hides the dot). Over anything clickable it turns into the usual link hand, also in
 // the primary colour. It hides over elements that draw their own cursor
 // (`data-cursor="custom"`, e.g. CursorLink's round button). Touch screens
 // never render it.
@@ -55,7 +56,11 @@ export default function SiteCursor() {
       toY(event.clientY);
 
       const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest('[data-cursor="custom"]')) setState('hidden');
+      // Outside the site's own markup (an injected toolbar or extension
+      // widget, whose shadow DOM retargets to its host) the system pointer
+      // shows, so the dot gets out of the way.
+      if (!target?.closest('[data-site-cursor]')) setState('hidden');
+      else if (target.closest('[data-cursor="custom"]')) setState('hidden');
       else if (target?.closest(CLICKABLE)) setState('hand');
       else setState('dot');
     };

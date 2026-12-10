@@ -39,13 +39,19 @@ export default function RootLayout({
           an ordinary box. As a stacking context, body paints that first, and
           the grid at the back (-z-10) then lands above it, not under it. */}
       <body className="antialiased isolate" suppressHydrationWarning>
-        <TransitionProvider>
-          <ButtonFlair />
-          <Header />
-          {children}
-          <Footer />
-        </TransitionProvider>
-        <GridLines />
+        {/* Marks the site's own markup: only inside it is the system pointer
+            swapped for SiteCursor's dot. Anything injected into the page
+            (Vercel toolbar, dev overlay, extension widgets) keeps the normal
+            cursor. `contents` adds no box, so layout and stacking are unchanged. */}
+        <div data-site-cursor className="contents">
+          <TransitionProvider>
+            <ButtonFlair />
+            <Header />
+            {children}
+            <Footer />
+          </TransitionProvider>
+          <GridLines />
+        </div>
         <SiteCursor />
         <Analytics />
       </body>
